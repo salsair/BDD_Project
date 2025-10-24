@@ -1,16 +1,15 @@
 Feature: Input Project Description Page
   As a user
   I want to fill in the project description form
-  So that I can save the details of my project
+  So that I can generate user stories automatically
 
   Scenario: Fill and submit project description form
     Given I open "mocks/project_description.html"
-    When I fill "main_goal" with "Help farmers optimize crops"
-    And I fill "users" with "Farmers, agricultural analysts"
-    And I fill "features" with "Soil monitoring, weather prediction"
-    And I fill "flow" with "Collect data -> analyze -> suggest actions"
-    And I fill "scope" with "Focus on smallholder farms"
-    And I fill "extra" with "Includes IoT sensor integration"
-    And I click "submitBtn"
-    Then I should see "Project description submitted successfully!"
-    And project data should be stored and redirected to user story page
+    When I fill "mainGoal" with "Help people manage money efficiently"
+    And I fill "users" with "Investor, Trader, Admin"
+    And I fill "features" with "Track portfolios, Give AI recommendations, Real-time analytics"
+    And I fill "flow" with "User logs in -> Adds data -> Gets insights"
+    And I fill "scope" with "Focus on individuals not companies"
+    And I fill "more" with "Integrates with stock APIs"
+    And I click "btnSubmit"
+    Then I should be redirected to user story page

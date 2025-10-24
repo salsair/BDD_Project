@@ -1,12 +1,12 @@
-Feature: Input User Story Page
+Feature: User Story Review Page
   As a system analyst
-  I want to add a new user story
-  So that I can define system requirements easily
+  I want to view and edit the generated user stories
+  So that I can finalize them for project documentation
 
-  Scenario: Add new user story
+  Scenario: Review and accept generated user stories
     Given I open "mocks/user_story.html"
-    When I fill "user_story_title" with "As an Admin, I can manage users"
-    And I fill "user_story_desc" with "Admins can create, edit, and remove user accounts."
-    And I click "saveBtn"
-    Then I should see "User story added successfully!"
-    And the user story should be displayed correctly
+    Then I should see "Generated from project description — please review."
+    When I click "btnEdit"
+    And I click "btnEdit" 
+    And I click "btnAccept"
+    Then I should see "User stories accepted and saved as final."

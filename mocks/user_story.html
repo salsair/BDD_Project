@@ -1,156 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <title>StoryCanvas | User Story</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StoryCanvas — User Story Review</title>
     <style>
+      :root {
+        --accent1: #6c63ff;
+        --accent2: #3aa0ff;
+        --bg: #fff;
+        --text: #111827;
+        --muted: #7c8188;
+        --radius: 12px;
+        --container: 1100px;
+      }
+      * {
+        box-sizing: border-box;
+      }
       body {
-        font-family: "Poppins", sans-serif;
-        background: #f9f9fc;
         margin: 0;
-        padding: 0;
+        font-family: "Poppins", system-ui, Arial;
+        background: var(--bg);
+        color: var(--text);
+        padding-bottom: 80px;
       }
       header {
-        background: linear-gradient(90deg, #5c27fe, #8e74ff);
-        color: white;
-        padding: 15px 40px;
+        height: 78px;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        padding: 16px 40px;
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
+        color: white;
       }
-      header h1 {
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 24px;
+      }
+      .wrap {
+        max-width: var(--container);
+        margin: 36px auto;
+        padding: 0 28px;
+      }
+      h1 {
+        font-size: 44px;
+        margin: 8px 0 22px;
+      }
+      .role-block {
+        border: 2px solid #e6e6e6;
+        border-radius: 14px;
+        padding: 18px;
+        margin: 18px 0;
+        background: linear-gradient(0deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.99));
+      }
+      .role-title {
+        font-weight: 800;
         font-size: 20px;
-        margin: 0;
+        margin-bottom: 10px;
       }
-      nav a {
-        color: white;
-        margin-left: 20px;
-        text-decoration: none;
-        font-weight: 500;
+      ol {
+        margin: 0 0 8px 20px;
       }
-      .container {
-        max-width: 900px;
-        margin: 50px auto;
-        background: white;
+      .controls {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 18px;
+      }
+      .btn {
+        padding: 10px 16px;
         border-radius: 12px;
-        padding: 40px 60px;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-      }
-      h2 {
-        font-size: 28px;
-        text-align: center;
-        margin-bottom: 40px;
-      }
-      h3 {
-        color: #5c27fe;
-        margin-top: 40px;
-      }
-      input,
-      textarea {
-        width: 100%;
-        padding: 12px;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        margin-top: 8px;
-        font-size: 14px;
-      }
-      textarea {
-        resize: vertical;
-        height: 100px;
-      }
-      button {
-        padding: 12px 30px;
-        background: #5c27fe;
-        color: white;
         border: none;
-        border-radius: 8px;
+        font-weight: 700;
         cursor: pointer;
-        font-size: 16px;
-        font-weight: 500;
-        margin-top: 20px;
-        transition: 0.2s;
       }
-      button:hover {
-        background: #4620c4;
+      .btn-edit {
+        background: white;
+        border: 2px solid #d6d6d6;
       }
-      #result {
-        text-align: center;
-        margin-top: 20px;
-        font-weight: 600;
-        color: #2e7d32;
+      .btn-accept {
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
+        color: white;
       }
-      .project-summary {
-        background: #f0f0ff;
-        border-left: 4px solid #5c27fe;
-        padding: 20px;
-        border-radius: 10px;
-        margin-bottom: 30px;
+      .small {
+        font-size: 13px;
+        color: var(--muted);
       }
-      .project-summary p {
-        margin: 8px 0;
-        line-height: 1.5;
+      .editable {
+        width: 100%;
+        min-height: 60px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px dashed #cfcfcf;
+      }
+      @media (max-width: 720px) {
+        header {
+          padding: 12px 18px;
+        }
+        h1 {
+          font-size: 28px;
+        }
       }
     </style>
   </head>
   <body>
     <header>
-      <h1>StoryCanvas</h1>
-      <nav>
-        <a href="#">Home</a>
-        <a href="#">Chat</a>
-        <a href="#">History</a>
-        <a href="#">About Us</a>
-      </nav>
+      <div class="brand">StoryCanvas</div>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <nav style="display: flex; gap: 10px; color: white; opacity: 0.95">Home · Chat · History · About</nav>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <span style="font-weight: 600">Kelompok 11</span>
+          <div style="width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.6); display: flex; align-items: center; justify-content: center">👤</div>
+        </div>
+      </div>
     </header>
 
-    <div class="container">
-      <h2>User Story</h2>
+    <main class="wrap">
+      <h1>User Story</h1>
+      <p class="small">Review the automatically generated user stories below. You may edit them, or accept to mark as final.</p>
 
-      <div id="projectSummary" class="project-summary" style="display: none"></div>
+      <div id="storiesContainer"></div>
 
-      <label>User Story Title</label>
-      <input id="user_story_title" type="text" placeholder="Ex: As an Admin, I can manage users" />
+      <div class="controls">
+        <button id="btnEdit" class="btn btn-edit">Edit</button>
+        <button id="btnAccept" class="btn btn-accept">Accept</button>
+      </div>
 
-      <label>User Story Description</label>
-      <textarea id="user_story_desc" placeholder="Ex: Admins can create, edit, and remove user accounts."></textarea>
-
-      <button id="saveBtn" onclick="saveStory()">Save</button>
-      <p id="result"></p>
-    </div>
+      <div id="msg" class="small" style="margin-top: 12px"></div>
+    </main>
 
     <script>
-      // Tampilkan data project dari localStorage
-      window.onload = () => {
-        const summary = document.getElementById("projectSummary");
-        const data = localStorage.getItem("project_description");
-        if (data) {
-          const p = JSON.parse(data);
-          summary.innerHTML = `
-          <h3>Project Overview</h3>
-          <p><b>Main Goal:</b> ${p.main_goal}</p>
-          <p><b>Users:</b> ${p.users}</p>
-          <p><b>Fitur:</b> ${p.features}</p>
-          <p><b>Alur:</b> ${p.flow}</p>
-          <p><b>Scope:</b> ${p.scope}</p>
-          <p><b>Informasi Tambahan:</b> ${p.extra}</p>
-        `;
-          summary.style.display = "block";
-        }
-      };
+      (function () {
+        const CFINAL = "storycanvas_project_final_v1";
+        const CSTAGED = "storycanvas_userstories_final_v1";
+        const el = (id) => document.getElementById(id);
 
-      function saveStory() {
-        const title = document.getElementById("user_story_title").value.trim();
-        const desc = document.getElementById("user_story_desc").value.trim();
-        const result = document.getElementById("result");
-
-        if (title && desc) {
-          result.style.color = "#2e7d32";
-          result.innerText = "User story added successfully!";
-        } else {
-          result.style.color = "red";
-          result.innerText = "Please fill all fields.";
+        function safe(text) {
+          return (text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
-      }
+
+        function generateStories(data) {
+          const roles = data.usersArray && data.usersArray.length ? data.usersArray : ["User"];
+          const feats = data.featuresArray && data.featuresArray.length ? data.featuresArray : ["use system features"];
+          const out = {};
+          roles.forEach((role) => {
+            const list = [];
+            list.push(`As a ${role}, I want to access the system easily so that I can ${feats[0] || "achieve my goal"}.`);
+            if (feats[1]) list.push(`As a ${role}, I need ${feats[1]} so that I can optimize my workflow.`);
+            if (feats[2]) list.push(`As a ${role}, I want ${feats[2]} so that I can improve efficiency.`);
+            out[role] = list;
+          });
+          return out;
+        }
+
+        function render(stories) {
+          const container = el("storiesContainer");
+          container.innerHTML = "";
+          for (const role of Object.keys(stories)) {
+            const block = document.createElement("section");
+            block.className = "role-block";
+            const title = document.createElement("div");
+            title.className = "role-title";
+            title.innerHTML = safe(`As a ${role}`);
+            const ol = document.createElement("ol");
+            stories[role].forEach((s, i) => {
+              const li = document.createElement("li");
+              li.innerHTML = `<div class="story-text" data-role="${encodeURIComponent(role)}" data-index="${i}">${safe(s)}</div>`;
+              ol.appendChild(li);
+            });
+            block.appendChild(title);
+            block.appendChild(ol);
+            container.appendChild(block);
+          }
+        }
+
+        function loadAndShow() {
+          const raw = localStorage.getItem(CFINAL);
+          if (!raw) {
+            el("storiesContainer").innerHTML = '<div class="small">No project data found. Please fill Project Description first (project_description.html).</div>';
+            return;
+          }
+          const data = JSON.parse(raw);
+          const stories = generateStories(data);
+          localStorage.setItem(CSTAGED, JSON.stringify(stories));
+          render(stories);
+          el("msg").textContent = "Generated from project description — please review.";
+        }
+
+        function toggleEdit(enable) {
+          const container = el("storiesContainer");
+          if (enable) {
+            const texts = container.querySelectorAll(".story-text");
+            texts.forEach((t) => {
+              const val = t.textContent;
+              const ta = document.createElement("textarea");
+              ta.className = "editable";
+              ta.value = val;
+              ta.setAttribute("data-role", t.getAttribute("data-role"));
+              ta.setAttribute("data-index", t.getAttribute("data-index"));
+              t.parentElement.replaceChild(ta, t);
+            });
+            el("btnEdit").textContent = "Save Edits";
+          } else {
+            const textareas = container.querySelectorAll("textarea.editable");
+            const stagedRaw = localStorage.getItem(CSTAGED);
+            const staged = stagedRaw ? JSON.parse(stagedRaw) : {};
+            textareas.forEach((ta) => {
+              const role = decodeURIComponent(ta.getAttribute("data-role"));
+              const idx = Number(ta.getAttribute("data-index"));
+              if (!staged[role]) staged[role] = [];
+              staged[role][idx] = ta.value.trim();
+            });
+            localStorage.setItem(CSTAGED, JSON.stringify(staged));
+            render(staged);
+            el("btnEdit").textContent = "Edit";
+            el("msg").textContent = "Edits saved locally. Click Accept to finalize.";
+          }
+        }
+
+        el("btnEdit").addEventListener("click", () => {
+          const isEditing = el("btnEdit").textContent === "Save Edits";
+          toggleEdit(!isEditing);
+        });
+
+        el("btnAccept").addEventListener("click", () => {
+          const staged = localStorage.getItem(CSTAGED);
+          if (!staged) {
+            el("msg").textContent = "Nothing to accept. Generate or edit stories first.";
+            return;
+          }
+          localStorage.setItem("storycanvas_userstories_finalized_v1", staged);
+          el("msg").textContent = "User stories accepted and saved as final.";
+          el("btnAccept").disabled = true;
+          el("btnEdit").disabled = true;
+        });
+
+        loadAndShow();
+      })();
     </script>
   </body>
 </html>

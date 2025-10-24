@@ -1,12 +1,12 @@
-﻿from behave import then
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+﻿from behave import when, then
+import time
 
+@when('I submit the project form')
+def step_submit_form(context):
+    context.driver.find_element("id", "btnSubmit").click()
+    time.sleep(1)
 
-@then('project data should be stored and redirected to user story page')
-def step_check_redirect(context):
-    # Tunggu elemen halaman hasil submit muncul
-    context.wait.until(EC.presence_of_element_located((By.TAG_NAME, 'body')))
-    current_url = context.driver.current_url
-    assert "user_story.html" in current_url or "user_story" in context.driver.page_source
+@then('I should be redirected to user story page')
+def step_redirect(context):
+    time.sleep(1.5)
+    assert "user_story.html" in context.driver.current_url

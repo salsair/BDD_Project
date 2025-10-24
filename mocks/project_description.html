@@ -1,152 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <title>StoryCanvas | Project Description</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StoryCanvas — Input Project Description</title>
     <style>
+      :root {
+        --accent1: #6c63ff;
+        --accent2: #3aa0ff;
+        --bg: #ffffff;
+        --text: #111827;
+        --muted: #8a8f98;
+        --radius: 14px;
+        --container: 1100px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
       body {
-        font-family: "Poppins", sans-serif;
-        background: #f8f9fc;
+        height: 100%;
+      }
+      body {
         margin: 0;
-        padding: 0;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: 80px;
       }
       header {
-        background: linear-gradient(90deg, #5c27fe, #8e74ff);
-        color: white;
-        padding: 15px 40px;
+        height: 78px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-      }
-      header h1 {
-        font-size: 20px;
-        margin: 0;
-      }
-      nav a {
+        padding: 16px 32px;
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
         color: white;
-        margin-left: 20px;
-        text-decoration: none;
-        font-weight: 500;
+        box-shadow: 0 2px 6px rgba(10, 10, 10, 0.06);
       }
-      .container {
-        max-width: 900px;
-        margin: 50px auto;
-        background: white;
-        border-radius: 12px;
-        padding: 40px 60px;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 22px;
       }
-      h2 {
-        font-size: 28px;
-        text-align: center;
-        margin-bottom: 30px;
+      .nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        font-size: 14px;
+        opacity: 0.95;
+      }
+      .wrap {
+        max-width: var(--container);
+        margin: 32px auto;
+        padding: 0 24px;
+      }
+      h1 {
+        font-size: 48px;
+        margin: 6px 0 18px;
+      }
+      form {
+        display: block;
+      }
+      .field {
+        margin: 18px 0;
       }
       label {
         display: block;
-        margin-top: 20px;
-        font-weight: 600;
+        font-weight: 700;
+        margin-bottom: 10px;
+        font-size: 18px;
       }
-      input,
       textarea {
         width: 100%;
-        padding: 12px;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        margin-top: 8px;
-        font-size: 14px;
-      }
-      textarea {
+        min-height: 64px;
+        padding: 14px;
+        border-radius: 12px;
+        border: 2px solid #e6e6e6;
+        font-size: 15px;
+        line-height: 1.5;
         resize: vertical;
-        height: 80px;
+      }
+      textarea::placeholder {
+        color: var(--muted);
+      }
+      .tips {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 24px;
       }
       button {
-        display: block;
-        margin: 30px auto 0;
-        padding: 12px 30px;
-        background: #5c27fe;
-        color: white;
+        padding: 10px 18px;
+        border-radius: 12px;
         border: none;
-        border-radius: 8px;
+        font-weight: 700;
         cursor: pointer;
-        font-size: 16px;
-        font-weight: 500;
-        transition: 0.2s;
       }
-      button:hover {
-        background: #4620c4;
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(99, 99, 255, 0.12);
       }
-      #result {
-        text-align: center;
-        margin-top: 20px;
-        font-weight: 600;
-        color: #2e7d32;
+      .btn-secondary {
+        background: #fff;
+        border: 2px solid #d6d6d6;
+        color: var(--text);
+      }
+      .note {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #6b6f76;
+      }
+      .error {
+        color: #b91c1c;
+        font-size: 13px;
+        margin-top: 8px;
+        display: none;
+      }
+      @media (max-width: 720px) {
+        h1 {
+          font-size: 32px;
+        }
+        header {
+          padding: 12px 16px;
+        }
+        .brand {
+          font-size: 18px;
+        }
       }
     </style>
   </head>
   <body>
     <header>
-      <h1>StoryCanvas</h1>
-      <nav>
-        <a href="#">Home</a>
-        <a href="#">Chat</a>
-        <a href="#">History</a>
-        <a href="#">About Us</a>
+      <div class="brand">StoryCanvas</div>
+      <nav class="nav">
+        <a style="color: rgba(255, 255, 255, 0.95); text-decoration: none">Home</a>
+        <a style="color: rgba(255, 255, 255, 0.9); text-decoration: none">Chat</a>
+        <a style="color: rgba(255, 255, 255, 0.85); text-decoration: none">History</a>
+        <a style="color: rgba(255, 255, 255, 0.85); text-decoration: none">About Us</a>
+        <div style="width: 12px"></div>
+        <div style="display: flex; align-items: center; gap: 8px; opacity: 0.95">
+          <span style="font-weight: 600">Kelompok 11</span>
+          <div style="width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.6); display: flex; align-items: center; justify-content: center">👤</div>
+        </div>
       </nav>
     </header>
 
-    <div class="container">
-      <h2>INPUT YOUR PROJECT DESCRIPTION</h2>
+    <main class="wrap">
+      <h1>INPUT YOUR PROJECT DESCRIPTION</h1>
 
-      <label>Main Goal</label>
-      <input id="main_goal" type="text" placeholder="Ex: Help individuals manage finances and make smarter investment decisions." />
+      <form id="projectForm" novalidate>
+        <div class="field">
+          <label for="mainGoal">Main Goal</label>
+          <textarea id="mainGoal" placeholder="Ex: Help individuals manage their finances, track expenses, and make smarter investment decisions through AI-driven insights and automation."></textarea>
+          <div class="tips">Tip: keep it concise — 1–2 sentences describing the main product goal.</div>
+          <div id="err-mainGoal" class="error"></div>
+        </div>
 
-      <label>Users</label>
-      <input id="users" type="text" placeholder="Ex: Individual Users, Financial Advisors, Investment Managers, Administrators" />
+        <div class="field">
+          <label for="users">Users</label>
+          <textarea id="users" placeholder="Ex: Individual Users, Financial Advisors, Investment Managers, Administrators"></textarea>
+          <div class="tips">Tip: separate roles with commas or new lines.</div>
+          <div id="err-users" class="error"></div>
+        </div>
 
-      <label>Fitur</label>
-      <textarea id="features" placeholder="Ex: AI-driven budgeting, portfolio suggestions, crypto tracking, etc."></textarea>
+        <div class="field">
+          <label for="features">Fitur</label>
+          <textarea
+            id="features"
+            placeholder="Ex: Automated expense tracking and categorization, AI-driven budgeting and savings recommendations, Personalized investment portfolio suggestions, Real-time stock/crypto tracking, Risk analysis and alerts, Financial advisor integration for premium users"
+          ></textarea>
+          <div id="err-features" class="error"></div>
+        </div>
 
-      <label>Alur</label>
-      <textarea id="flow" placeholder="Ex: User links bank accounts → system categorizes → AI gives insights"></textarea>
+        <div class="field">
+          <label for="flow">Alur</label>
+          <textarea
+            id="flow"
+            placeholder="Ex: User links bank accounts and wallets → System tracks and categorizes transactions → AI generates budget plan and savings insights → User receives investment suggestions → Portfolio performance monitored → Advisors provide optional expert feedback"
+          ></textarea>
+        </div>
 
-      <label>Scope</label>
-      <textarea id="scope" placeholder="Ex: Focuses on personal finance and investment guidance for individuals."></textarea>
+        <div class="field">
+          <label for="scope">Scope</label>
+          <textarea id="scope" placeholder="Ex: Focuses on personal finance and investment guidance for individuals, not on corporate finance management or full-scale banking operations."></textarea>
+        </div>
 
-      <label>Informasi Tambahan</label>
-      <textarea id="extra" placeholder="Ex: Uses AI and data visualization for better financial decisions."></textarea>
+        <div class="field">
+          <label for="more">Informasi Tambahan</label>
+          <textarea id="more" placeholder="Any other helpful context for the AI (target geography, constraints, compliance needs, integrations)..."></textarea>
+        </div>
 
-      <button id="submitBtn" onclick="saveProject()">Submit</button>
+        <div class="actions">
+          <button type="button" class="btn-secondary" id="btnSaveLocal">Save Draft</button>
+          <button type="submit" class="btn-primary" id="btnSubmit">Generate User Stories</button>
+        </div>
 
-      <p id="result"></p>
-    </div>
+        <div id="status" class="note" role="status" aria-live="polite"></div>
+      </form>
+    </main>
 
     <script>
-      function saveProject() {
-        const projectData = {
-          main_goal: document.getElementById("main_goal").value.trim(),
-          users: document.getElementById("users").value.trim(),
-          features: document.getElementById("features").value.trim(),
-          flow: document.getElementById("flow").value.trim(),
-          scope: document.getElementById("scope").value.trim(),
-          extra: document.getElementById("extra").value.trim(),
-        };
+      document.addEventListener("DOMContentLoaded", function () {
+        const q = (id) => document.getElementById(id);
+        const draftKey = "storycanvas_project_draft_v1";
+        const finalKey = "storycanvas_project_final_v1";
 
-        if (Object.values(projectData).some((v) => !v)) {
-          document.getElementById("result").style.color = "red";
-          document.getElementById("result").innerText = "Please fill all fields before submitting.";
-          return;
+        // load draft if exist
+        (function loadDraft() {
+          try {
+            const raw = localStorage.getItem(draftKey);
+            if (!raw) return;
+            const d = JSON.parse(raw);
+            ["mainGoal", "users", "features", "flow", "scope", "more"].forEach((k) => {
+              if (d[k]) q(k).value = d[k];
+            });
+            q("status").textContent = "Draft loaded from localStorage.";
+          } catch (e) {
+            // ignore
+          }
+        })();
+
+        function showError(id, msg) {
+          const el = q(id);
+          el.textContent = msg;
+          el.style.display = msg ? "block" : "none";
         }
 
-        // Simpan ke localStorage untuk dikirim ke halaman user_story.html
-        localStorage.setItem("project_description", JSON.stringify(projectData));
-        document.getElementById("result").style.color = "#2e7d32";
-        document.getElementById("result").innerText = "Project description submitted successfully! Redirecting...";
+        function validate() {
+          let ok = true;
+          showError("err-mainGoal", "");
+          showError("err-users", "");
+          showError("err-features", "");
 
-        // Redirect ke halaman user story
-        setTimeout(() => {
-          window.location.href = "user_story.html";
-        }, 1500);
-      }
+          if (!q("mainGoal").value.trim()) {
+            showError("err-mainGoal", "Main Goal is required.");
+            ok = false;
+          }
+          if (!q("users").value.trim()) {
+            showError("err-users", "Please provide at least one user role (comma separated).");
+            ok = false;
+          }
+          if (!q("features").value.trim()) {
+            showError("err-features", "Please list at least one feature.");
+            ok = false;
+          }
+          return ok;
+        }
+
+        q("btnSaveLocal").addEventListener("click", function () {
+          const payload = {};
+          ["mainGoal", "users", "features", "flow", "scope", "more"].forEach((k) => (payload[k] = q(k).value.trim()));
+          try {
+            localStorage.setItem(draftKey, JSON.stringify(payload));
+            q("status").textContent = "Draft saved locally.";
+          } catch (e) {
+            q("status").textContent = "Failed to save draft (localStorage).";
+          }
+        });
+
+        q("projectForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          q("status").textContent = "";
+          if (!validate()) return;
+          const payload = {};
+          ["mainGoal", "users", "features", "flow", "scope", "more"].forEach((k) => (payload[k] = q(k).value.trim()));
+          // parse arrays
+          payload.usersArray = payload.users
+            .split(/[\n,]+/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          payload.featuresArray = payload.features
+            .split(/[\n,]+/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          try {
+            localStorage.setItem(finalKey, JSON.stringify(payload));
+            q("status").textContent = "Project saved. Redirecting to User Story Review...";
+            // short delay for UX
+            setTimeout(() => {
+              location.href = "user_story.html";
+            }, 600);
+          } catch (e) {
+            q("status").textContent = "Failed to save project data (localStorage).";
+          }
+        });
+      });
     </script>
   </body>
 </html>
