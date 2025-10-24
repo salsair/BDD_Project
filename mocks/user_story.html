@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>StoryCanvas | User Story</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f9f9fc;
+        margin: 0;
+        padding: 0;
+      }
+      header {
+        background: linear-gradient(90deg, #5c27fe, #8e74ff);
+        color: white;
+        padding: 15px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      nav a {
+        color: white;
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .container {
+        max-width: 900px;
+        margin: 50px auto;
+        background: white;
+        border-radius: 12px;
+        padding: 40px 60px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      }
+      h2 {
+        font-size: 28px;
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      h3 {
+        color: #5c27fe;
+        margin-top: 40px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-top: 8px;
+        font-size: 14px;
+      }
+      textarea {
+        resize: vertical;
+        height: 100px;
+      }
+      button {
+        padding: 12px 30px;
+        background: #5c27fe;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        margin-top: 20px;
+        transition: 0.2s;
+      }
+      button:hover {
+        background: #4620c4;
+      }
+      #result {
+        text-align: center;
+        margin-top: 20px;
+        font-weight: 600;
+        color: #2e7d32;
+      }
+      .project-summary {
+        background: #f0f0ff;
+        border-left: 4px solid #5c27fe;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+      }
+      .project-summary p {
+        margin: 8px 0;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>StoryCanvas</h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Chat</a>
+        <a href="#">History</a>
+        <a href="#">About Us</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h2>User Story</h2>
+
+      <div id="projectSummary" class="project-summary" style="display: none"></div>
+
+      <label>User Story Title</label>
+      <input id="user_story_title" type="text" placeholder="Ex: As an Admin, I can manage users" />
+
+      <label>User Story Description</label>
+      <textarea id="user_story_desc" placeholder="Ex: Admins can create, edit, and remove user accounts."></textarea>
+
+      <button id="saveBtn" onclick="saveStory()">Save</button>
+      <p id="result"></p>
+    </div>
+
+    <script>
+      // Tampilkan data project dari localStorage
+      window.onload = () => {
+        const summary = document.getElementById("projectSummary");
+        const data = localStorage.getItem("project_description");
+        if (data) {
+          const p = JSON.parse(data);
+          summary.innerHTML = `
+          <h3>Project Overview</h3>
+          <p><b>Main Goal:</b> ${p.main_goal}</p>
+          <p><b>Users:</b> ${p.users}</p>
+          <p><b>Fitur:</b> ${p.features}</p>
+          <p><b>Alur:</b> ${p.flow}</p>
+          <p><b>Scope:</b> ${p.scope}</p>
+          <p><b>Informasi Tambahan:</b> ${p.extra}</p>
+        `;
+          summary.style.display = "block";
+        }
+      };
+
+      function saveStory() {
+        const title = document.getElementById("user_story_title").value.trim();
+        const desc = document.getElementById("user_story_desc").value.trim();
+        const result = document.getElementById("result");
+
+        if (title && desc) {
+          result.style.color = "#2e7d32";
+          result.innerText = "User story added successfully!";
+        } else {
+          result.style.color = "red";
+          result.innerText = "Please fill all fields.";
+        }
+      }
+    </script>
+  </body>
+</html>

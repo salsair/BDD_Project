@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>StoryCanvas | Project Description</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f8f9fc;
+        margin: 0;
+        padding: 0;
+      }
+      header {
+        background: linear-gradient(90deg, #5c27fe, #8e74ff);
+        color: white;
+        padding: 15px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      nav a {
+        color: white;
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .container {
+        max-width: 900px;
+        margin: 50px auto;
+        background: white;
+        border-radius: 12px;
+        padding: 40px 60px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      }
+      h2 {
+        font-size: 28px;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      label {
+        display: block;
+        margin-top: 20px;
+        font-weight: 600;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-top: 8px;
+        font-size: 14px;
+      }
+      textarea {
+        resize: vertical;
+        height: 80px;
+      }
+      button {
+        display: block;
+        margin: 30px auto 0;
+        padding: 12px 30px;
+        background: #5c27fe;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        transition: 0.2s;
+      }
+      button:hover {
+        background: #4620c4;
+      }
+      #result {
+        text-align: center;
+        margin-top: 20px;
+        font-weight: 600;
+        color: #2e7d32;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>StoryCanvas</h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Chat</a>
+        <a href="#">History</a>
+        <a href="#">About Us</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h2>INPUT YOUR PROJECT DESCRIPTION</h2>
+
+      <label>Main Goal</label>
+      <input id="main_goal" type="text" placeholder="Ex: Help individuals manage finances and make smarter investment decisions." />
+
+      <label>Users</label>
+      <input id="users" type="text" placeholder="Ex: Individual Users, Financial Advisors, Investment Managers, Administrators" />
+
+      <label>Fitur</label>
+      <textarea id="features" placeholder="Ex: AI-driven budgeting, portfolio suggestions, crypto tracking, etc."></textarea>
+
+      <label>Alur</label>
+      <textarea id="flow" placeholder="Ex: User links bank accounts → system categorizes → AI gives insights"></textarea>
+
+      <label>Scope</label>
+      <textarea id="scope" placeholder="Ex: Focuses on personal finance and investment guidance for individuals."></textarea>
+
+      <label>Informasi Tambahan</label>
+      <textarea id="extra" placeholder="Ex: Uses AI and data visualization for better financial decisions."></textarea>
+
+      <button id="submitBtn" onclick="saveProject()">Submit</button>
+
+      <p id="result"></p>
+    </div>
+
+    <script>
+      function saveProject() {
+        const projectData = {
+          main_goal: document.getElementById("main_goal").value.trim(),
+          users: document.getElementById("users").value.trim(),
+          features: document.getElementById("features").value.trim(),
+          flow: document.getElementById("flow").value.trim(),
+          scope: document.getElementById("scope").value.trim(),
+          extra: document.getElementById("extra").value.trim(),
+        };
+
+        if (Object.values(projectData).some((v) => !v)) {
+          document.getElementById("result").style.color = "red";
+          document.getElementById("result").innerText = "Please fill all fields before submitting.";
+          return;
+        }
+
+        // Simpan ke localStorage untuk dikirim ke halaman user_story.html
+        localStorage.setItem("project_description", JSON.stringify(projectData));
+        document.getElementById("result").style.color = "#2e7d32";
+        document.getElementById("result").innerText = "Project description submitted successfully! Redirecting...";
+
+        // Redirect ke halaman user story
+        setTimeout(() => {
+          window.location.href = "user_story.html";
+        }, 1500);
+      }
+    </script>
+  </body>
+</html>
